@@ -1,0 +1,125 @@
+/* ==========================================================================
+   FAANG-Level Responsive Design & Media Queries
+   ========================================================================== */
+
+/* 
+  Mobile-First Approach: 
+  প্রথমে মোবাইলের জন্য স্টাইল লিখতে হবে (ডিফল্ট স্টাইল)। 
+  এরপর স্ক্রিন বড় হলে কী পরিবর্তন হবে, তা মিডিয়া কোয়েরিতে লিখতে হবে।
+*/
+
+/* ==================== 1. Base Styles (Mobile Default) ==================== */
+:root {
+  --primary-color: #2563eb;
+  --text-color: #1f2937;
+  --bg-color: #ffffff;
+  /* ফ্লুইড টাইপোগ্রাফি: স্ক্রিনের সাইজ অনুযায়ী ফন্ট সাইজ অটোম্যাটিক চেঞ্জ হবে 
+     Formula: clamp(MIN, VAL, MAX) */
+  --base-font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--base-font-size);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.container {
+  width: 100%;
+  /* মোবাইলে একটু প্যাডিং থাকা উচিত যাতে টেক্সট স্ক্রিনের গায়ে লেগে না থাকে */
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
+/* মোবাইলে ডিফল্টভাবে কলাম লেআউট (উপর-নিচ) */
+.content-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ==================== 2. Media Queries (Breakpoints) ==================== */
+
+/* 
+  FAANG Standard Breakpoints (Tailwind CSS অনুযায়ী):
+  - sm: 640px (Large Phones / Small Tablets)
+  - md: 768px (Tablets)
+  - lg: 1024px (Laptops)
+  - xl: 1280px (Desktops)
+*/
+
+/* -------------------- Tablet (min-width: 768px) -------------------- */
+@media screen and (min-width: 768px) {
+  
+  .content-layout {
+    /* ট্যাবলেটে লেআউটকে রো (পাশাপাশি) করে দেওয়া হলো */
+    flex-direction: row;
+  }
+
+  .main-content {
+    /* ট্যাবলেটে মেইন কন্টেন্ট বেশি জায়গা নেবে */
+    flex: 2;
+  }
+
+  .sidebar {
+    /* সাইডবার কম জায়গা নেবে */
+    flex: 1;
+  }
+}
+
+/* -------------------- Desktop (min-width: 1024px) -------------------- */
+@media screen and (min-width: 1024px) {
+  
+  .container {
+    /* ডেস্কটপে কন্টেইনারের ম্যাক্সিমাম উইডথ ফিক্সড করে মাঝখানে আনা হলো */
+    max-width: 1024px;
+    margin-left: auto;
+    margin-right: auto;
+    /* প্যাডিং বাড়ানো হলো */
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* CSS Grid Layout for Desktop */
+  .grid-gallery {
+    display: grid;
+    /* ৩ কলামের গ্রিড */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* ==================== 3. Advanced Media Features ==================== */
+
+/* Dark Mode Support (ইউজারের সিস্টেম থিম অনুযায়ী) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #111827; /* Dark Gray */
+    --text-color: #f3f4f6; /* Light Gray */
+    --primary-color: #60a5fa; /* Lighter Blue for contrast */
+  }
+}
+
+/* Reduced Motion (যাদের এনিমেশন বা নড়াচড়ায় সমস্যা হয় তাদের জন্য) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    /* সব ধরনের এনিমেশন এবং ট্রানজিশন বন্ধ করে দেওয়া বা কমিয়ে দেওয়া */
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hover Support (টাচ স্ক্রিনে hover ইফেক্ট ডিজেবল করা) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+  }
+}

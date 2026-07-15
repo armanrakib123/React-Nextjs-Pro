@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO এর জন্য গুরুত্বপূর্ণ মেটা ট্যাগ -->
+    <meta name="description" content="FAANG-Level Semantic HTML Layout Example">
+    <title>Semantic Layout | Advanced HTML5</title>
+    <style>
+        /* বেসিক স্টাইলিং শুধুমাত্র লেআউট বোঝানোর জন্য */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; line-height: 1.6; color: #333; }
+        header, nav, main, article, aside, footer, section { padding: 20px; border: 1px solid #ddd; margin: 10px; border-radius: 5px; }
+        header { background-color: #f4f4f4; text-align: center; }
+        nav { background-color: #333; color: white; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 15px; justify-content: center; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        .container { display: flex; max-width: 1200px; margin: auto; }
+        main { flex: 3; }
+        aside { flex: 1; background-color: #f9f9f9; }
+        footer { background-color: #222; color: white; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- <header> ট্যাগ পেজের হেডার বা ইন্ট্রোডাক্টরি কন্টেন্ট ধারণ করে -->
+    <header>
+        <h1>FAANG-Level Web Engineering</h1>
+        <p>Mastering Semantic HTML5 for better Accessibility and SEO</p>
+    </header>
+
+    <!-- <nav> ট্যাগ শুধুমাত্র মূল নেভিগেশন লিংকের জন্য ব্যবহৃত হয় -->
+    <!-- 'aria-label' স্ক্রিন রিডার ব্যবহারকারীদের বুঝতে সাহায্য করে এটি কিসের নেভিগেশন -->
+    <nav aria-label="Main Navigation">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#articles">Articles</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- <main> ট্যাগ পেজের প্রধান কন্টেন্টকে র্যাপ করে। একটি পেজে শুধুমাত্র একটি <main> থাকা উচিত -->
+        <main>
+            <!-- <section> ট্যাগ একটি নির্দিষ্ট থিমের কন্টেন্টকে গ্রুপ করতে ব্যবহৃত হয়। প্রতিটি সেকশনে একটি হেডিং (h2-h6) থাকা উচিত -->
+            <section id="articles">
+                <h2>Latest Tech Articles</h2>
+
+                <!-- <article> ট্যাগ এমন কন্টেন্টের জন্য ব্যবহৃত হয় যা স্বাধীনভাবে অর্থপূর্ণ এবং অন্য কোথাও রিইউজ করা যায় (যেমন ব্লগ পোস্ট) -->
+                <article>
+                    <header>
+                        <h3>Understanding the Virtual DOM</h3>
+                        <!-- <time> ট্যাগ মেশিন-রিডেবল সময় এবং তারিখ প্রদান করে -->
+                        <p>Published on <time datetime="2026-05-12">May 12, 2026</time> by <address rel="author">Engineering Team</address></p>
+                    </header>
+                    <p>
+                        The Virtual DOM is a programming concept where an ideal, or "virtual", representation of a UI is kept in memory and synced with the "real" DOM by a library such as ReactDOM. This process is called reconciliation.
+                    </p>
+                    <!-- <footer> ট্যাগ আর্টিকেল বা সেকশনের শেষে তথ্য (যেমন ট্যাগ, অথর লিংক) দিতে ব্যবহৃত হয় -->
+                    <footer>
+                        <p>Tags: <mark>React</mark>, <mark>Performance</mark></p>
+                    </footer>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>CSS Grid vs Flexbox</h3>
+                        <p>Published on <time datetime="2026-05-10">May 10, 2026</time></p>
+                    </header>
+                    <p>
+                        While Flexbox is designed for one-dimensional layouts (either a row or a column), CSS Grid is designed for two-dimensional layouts (rows and columns at the same time).
+                    </p>
+                </article>
+            </section>
+        </main>
+
+        <!-- <aside> ট্যাগ এমন কন্টেন্টের জন্য ব্যবহৃত হয় যা মূল কন্টেন্টের সাথে সম্পর্কিত কিন্তু সরাসরি অংশ নয় (যেমন সাইডবার, বিজ্ঞাপন, রিলেটেড লিংক) -->
+        <aside>
+            <h2>Related Resources</h2>
+            <ul>
+                <li><a href="#">MDN Web Docs: HTML5</a></li>
+                <li><a href="#">Web.dev: Accessibility</a></li>
+                <li><a href="#">W3C Validator</a></li>
+            </ul>
+            
+            <!-- <figure> এবং <figcaption> ইমেজ এবং তার ক্যাপশনকে একসাথে গ্রুপ করতে ব্যবহৃত হয় -->
+            <figure>
+                <!-- 'alt' টেক্সট অত্যন্ত গুরুত্বপূর্ণ SEO এবং স্ক্রিন রিডারের জন্য -->
+                <img src="https://via.placeholder.com/250x150" alt="Diagram showing the DOM tree structure" style="max-width: 100%;">
+                <figcaption>Figure 1: The Document Object Model (DOM) Tree</figcaption>
+            </figure>
+        </aside>
+    </div>
+
+    <!-- <footer> ট্যাগ পুরো পেজ বা সেকশনের কপিরাইট, কন্টাক্ট ইনফো ইত্যাদি ধারণ করে -->
+    <footer>
+        <p>&copy; 2026 FAANG Engineering Pro. All rights reserved.</p>
+        <p>Contact: <a href="mailto:hello@faangpro.com" style="color: #4CAF50;">hello@faangpro.com</a></p>
+    </footer>
+
+</body>
+</html>

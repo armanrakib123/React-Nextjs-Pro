@@ -1,0 +1,126 @@
+/* ==========================================================================
+   FAANG-Level CSS Grid Mastery
+   ========================================================================== */
+
+/* 
+  CSS Grid হলো Two-Dimensional (দ্বি-মাত্রিক) লেআউট সিস্টেম।
+  এটি একই সাথে Row (সারি) এবং Column (কলাম) নিয়ে কাজ করতে পারে।
+  পুরো ওয়েবসাইটের মূল লেআউট (যেমন Header, Sidebar, Main, Footer) তৈরির জন্য এটি সেরা।
+*/
+
+.grid-container {
+  /* কন্টেইনারকে গ্রিড বানানোর জন্য */
+  display: grid;
+
+  /* ==================== 1. Defining Rows & Columns ==================== */
+  
+  /* grid-template-columns: কলামের সংখ্যা এবং সাইজ নির্ধারণ করে।
+     এখানে আমরা ৩টি কলাম তৈরি করেছি:
+     - 1st কলাম: 200px ফিক্সড
+     - 2nd কলাম: 1fr (বাকি জায়গার এক ভাগ)
+     - 3rd কলাম: 2fr (বাকি জায়গার দুই ভাগ)
+     'fr' মানে Fractional Unit। এটি গ্রিডের সবচেয়ে শক্তিশালী কনসেপ্ট। */
+  grid-template-columns: 200px 1fr 2fr;
+
+  /* repeat() ফাংশন: কোড ছোট করার জন্য।
+     নিচের কোডটি ৪টি সমান কলাম তৈরি করবে (1fr 1fr 1fr 1fr)। 
+     (কমেন্ট আউট করা আছে ডেমোর জন্য) */
+  /* grid-template-columns: repeat(4, 1fr); */
+
+  /* FAANG Pro-Tip: Auto-fit & Minmax (রেস্পন্সিভ গ্রিড মিডিয়া কোয়েরি ছাড়াই)
+     এটি যতগুলো কলাম ধরে ততগুলো তৈরি করবে, কিন্তু কোনো কলাম 250px এর ছোট হবে না 
+     এবং বড় হলে সমানভাবে (1fr) বড় হবে। */
+  /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
+
+
+  /* grid-template-rows: সারির উচ্চতা নির্ধারণ করে।
+     এখানে প্রথম সারি 100px এবং দ্বিতীয় সারি কন্টেন্ট অনুযায়ী (auto) হবে। */
+  grid-template-rows: 100px auto;
+
+
+  /* ==================== 2. Grid Gap ==================== */
+  /* সারি এবং কলামের মাঝখানে ফাঁকা জায়গা তৈরি করে। */
+  gap: 20px; 
+
+
+  /* ==================== 3. Grid Areas (Advanced Layout) ==================== */
+  /* grid-template-areas: একটি ভিজ্যুয়াল ম্যাপ তৈরি করে। 
+     এটি সবচেয়ে ক্লিনার লেআউট সিস্টেম। */
+  grid-template-areas:
+    "header header header"
+    "sidebar main-content aside"
+    "footer footer footer";
+
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Grid Items (চাইল্ড এলিমেন্ট)
+   ========================================================================== */
+
+.item-header {
+  /* গ্রিড এরিয়ার নাম অ্যাসাইন করা */
+  grid-area: header;
+  background-color: #f87171; /* Red */
+}
+
+.item-sidebar {
+  grid-area: sidebar;
+  background-color: #60a5fa; /* Blue */
+}
+
+.item-main {
+  grid-area: main-content;
+  background-color: #34d399; /* Green */
+}
+
+.item-aside {
+  grid-area: aside;
+  background-color: #fbbf24; /* Yellow */
+}
+
+.item-footer {
+  grid-area: footer;
+  background-color: #9ca3af; /* Gray */
+}
+
+
+/* ==========================================================================
+   Placing Items with Grid Lines (Manual Placement)
+   ========================================================================== */
+.manual-placement-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 100px);
+  gap: 10px;
+}
+
+.item-custom {
+  /* grid-column: শুরু হবে ১ নম্বর লাইন থেকে এবং শেষ হবে ৩ নম্বর লাইনে (২ কলাম দখল করবে) */
+  grid-column: 1 / 3;
+  /* শর্টকাট: grid-column: span 2; */
+
+  /* grid-row: শুরু হবে ২ নম্বর লাইন থেকে এবং শেষ হবে ৪ নম্বর লাইনে (২ সারি দখল করবে) */
+  grid-row: 2 / 4;
+  
+  background-color: #a78bfa; /* Purple */
+}
+
+/* ==========================================================================
+   Alignment Properties
+   ========================================================================== */
+.alignment-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 300px;
+  
+  /* justify-items: সেলের ভেতরে কন্টেন্টকে অনুভূমিকভাবে (ডান-বাম) অ্যালাইন করে। 
+     (start, center, end, stretch) */
+  justify-items: center;
+
+  /* align-items: সেলের ভেতরে কন্টেন্টকে লম্বালম্বিভাবে (উপর-নিচ) অ্যালাইন করে। */
+  align-items: center;
+
+  /* justify-content / align-content: যখন গ্রিড কন্টেইনার পুরো জায়গা দখল করে না, 
+     তখন পুরো গ্রিড ব্লকটিকে অ্যালাইন করতে ব্যবহৃত হয়। */
+}

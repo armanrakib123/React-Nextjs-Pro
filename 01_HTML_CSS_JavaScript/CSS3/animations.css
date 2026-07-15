@@ -1,0 +1,129 @@
+/* ==========================================================================
+   FAANG-Level CSS Animations & Performance
+   ========================================================================== */
+
+/* 
+  FAANG Rule of Thumb for Animations:
+  শুধুমাত্র Opacity এবং Transform (translate, scale, rotate) প্রপার্টিগুলো এনিমেট করা উচিত।
+  কারণ এই প্রপার্টিগুলো GPU (Graphics Processing Unit) দ্বারা হার্ডওয়্যার এক্সিলারেটেড।
+  width, height, top, left বা margin এনিমেট করলে ব্রাউজারকে পুরো পেজ আবার লেআউট (Reflow/Repaint) 
+  করতে হয়, যা পারফরম্যান্স ড্রপ করে এবং এনিমেশন ল্যাগ (Jank) করে।
+*/
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: 3rem;
+  font-family: sans-serif;
+}
+
+/* ==================== 1. CSS Transitions (State change) ==================== */
+
+.button {
+  padding: 12px 24px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  
+  /* transition: [property] [duration] [timing-function] [delay]; 
+     all ব্যবহার না করে শুধুমাত্র নির্দিষ্ট প্রপার্টি উল্লেখ করা বেস্ট প্র্যাকটিস। */
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              background-color 0.2s ease-in-out,
+              box-shadow 0.2s ease;
+}
+
+.button:hover {
+  /* scale বা translate ব্যবহার করলে পারফরম্যান্স ভালো থাকে */
+  transform: translateY(-4px) scale(1.05);
+  background-color: #2563eb;
+  /* হার্ডওয়্যার এক্সিলারেশনের জন্য একটি ট্রিক: 
+     এনিমেশন স্মুথ করতে শ্যাডো ব্যবহার করা যেতে পারে */
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+}
+
+.button:active {
+  /* ক্লিক করার সময় বাটন একটু নিচে নেমে যাবে (Tactile feedback) */
+  transform: translateY(0) scale(0.95);
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.4);
+}
+
+/* ==================== 2. CSS Keyframes (Continuous Animation) ==================== */
+
+/* Keyframe ডিফাইন করা */
+@keyframes spin-pulse {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #10b981; /* Green */
+  border-radius: 50%;
+  
+  /* animation: [name] [duration] [timing-function] [delay] [iteration-count] [direction]; */
+  animation: spin-pulse 1.5s linear infinite;
+
+  /* will-change: 브াউজারকে আগে থেকেই বলে দেওয়া যে এই প্রপার্টিগুলো পরিবর্তন হবে। 
+     এটি ব্রাউজারকে অপ্টিমাইজেশন করতে সাহায্য করে। (অতিরিক্ত ব্যবহার করা ক্ষতিকর) */
+  will-change: transform, opacity;
+}
+
+/* ==================== 3. Advanced Example: Skeleton Loading ==================== */
+
+/* Skeleton Loading মডার্ন ওয়েব অ্যাপে ডেটা ফেচ হওয়ার আগে দেখানো হয় */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton-card {
+  width: 300px;
+  height: 150px;
+  border-radius: 12px;
+  background: #1e293b;
+  
+  /* লিনিয়ার গ্রেডিয়েন্ট দিয়ে একটি শিমার ইফেক্ট তৈরি করা */
+  background-image: linear-gradient(
+    90deg, 
+    #1e293b 0px, 
+    #334155 40px, 
+    #1e293b 80px
+  );
+  
+  /* গ্রেডিয়েন্টের সাইজ বড় করে এনিমেট করা */
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* ==================== 4. Accessibility Check ==================== */
+
+/* যদি ইউজারের ডিভাইসে Reduced Motion অন থাকে, তবে এনিমেশন বন্ধ করে দেওয়া */
+@media (prefers-reduced-motion: reduce) {
+  .button, .loader, .skeleton-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
